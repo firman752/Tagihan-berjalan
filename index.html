@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Tagihan | PinjamPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font profesional */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Aplikasi */
+        .app-header {
+            background-color: #004a99; /* Warna biru gelap yang profesional */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #004a99;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        /* Detail Tagihan */
+        .bill-details div {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .bill-details div:last-child {
+            border-bottom: none;
+        }
+        .bill-details strong {
+            color: #555;
+            font-weight: 400;
+        }
+        .bill-details .value {
+            font-weight: 700;
+            color: #333;
+        }
+        /* Penekanan pada NIK, Kontak, dan Rekening Peminjam */
+        .bill-details .emphasized .value {
+            color: #004a99; /* Warna biru untuk data penting peminjam */
+        }
+
+
+        /* Area Total Tagihan */
+        .total-summary {
+            background-color: #fff3cd; /* Kuning muda untuk perhatian */
+            border: 1px solid #ffeeba;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .total-summary p {
+            margin: 0;
+            font-size: 1.1em;
+            color: #856404;
+        }
+        .amount {
+            font-size: 2.2em;
+            color: #dc3545; /* Merah untuk penekanan jumlah */
+            font-weight: 700;
+        }
+        
+        /* Detail Rekening Tujuan Transfer */
+        .account-details {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e6f0ff; /* Biru muda untuk area pembayaran */
+            border-radius: 8px;
+            border: 1px solid #cce5ff;
+        }
+        .account-details h2 {
+            font-size: 1.3em;
+            color: #004a99;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .bank-info p {
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .bank-info .label {
+            font-weight: 400;
+        }
+        .bank-info .info {
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* Tombol Salin */
+        .copy-button {
+            background-color: #28a745; /* Hijau untuk aksi */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            text-align: center;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .copy-button:hover {
+            background-color: #1e7e34;
+        }
+
+        /* --- CSS Tambahan untuk Toast Kustom --- */
+        .toast-notification {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .toast-notification.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="app-header">
+        Kredione
+    </div>
+
+    <div class="container">
+        <h1>Detail Tagihan Pinjaman Anda</h1>
+        
+        <div class="bill-details">
+            <div>
+                <strong>Nomor Tagihan</strong>
+                <span class="value">2025121045678</span>
+            </div>
+            <div>
+                <strong>Nama Peminjam</strong>
+                <span class="value">YUNIASTUTI</span>
+            </div>
+            
+            <div class="emphasized">
+                <strong>NIK Peminjam</strong>
+                <span class="value">3603225406750001</span>
+            </div>
+            <div class="emphasized">
+                <strong>Kontak Peminjam</strong>
+                <span class="value">085161295787</span>
+            </div>
+            <div class="emphasized">
+                <strong>Bank Peminjam</strong>
+                <span class="value">Bank BCA</span>
+            </div>
+            <div class="emphasized">
+                <strong>Rekening Peminjam</strong>
+                <span class="value">8840752357</span>
+            </div>
+            
+            <div>
+                <strong>Tanggal Jatuh Tempo</strong>
+                <span class="value">21 Juli 2025</span>
+            </div>
+            <div>
+                <strong>Jumlah Pokok Pinjaman</strong>
+                <span class="value">Rp 1.000.000</span>
+            </div>
+            <div>
+                <strong>Bunga & Denda</strong>
+                <span class="value">Rp 450.000</span>
+            </div>
+        </div>
+
+        <div class="total-summary">
+            <p>Total Pembayaran yang Harus Dilakukan:</p>
+            <div class="amount">Rp 1.450.000</div>
+        </div>
+
+        <div class="account-details">
+            <h2>Rekening Tujuan Transfer</h2>
+            
+            <p style="text-align: center; color: #dc3545; font-weight: 700; margin-bottom: 20px;">
+                Harap pastikan transfer sesuai dengan total tagihan di atas.
+            </p>
+            
+            <div class="bank-info">
+                <p>
+                    <span class="label">Nama Bank:</span>
+                    <span class="info">Bank Rakyat Indonesia (BRI)</span>
+                </p>
+                <p>
+                    <span class="label">Nomor Rekening:</span>
+                    <span class="info" id="rekening-number">377501057405530</span>
+                </p>
+                <p>
+                    <span class="label">Nama Pemilik:</span>
+                    <span class="info">SITI NURIYAH</span>
+                </p>
+            </div>
+            
+            <button class="copy-button" onclick="copyText('rekening-number')">
+                Salin Nomor Rekening
+            </button>
+        </div>
+    </div>
+            <div class="account-details">
+            <h2>Informasi</h2>
+            
+            <p style="text-align: center; color: #dc3545; font-weight: 700; margin-bottom: 20px;">
+                harap lakukan pembayaran agar kamu bisa mendapatkan limit pinjamam 10.000.000 yang bisa dicairkan langsung
+            </p>
+    <div id="copyToast" class="toast-notification">
+        </div>
+
+    <script>
+        function showToast(message) {
+            var toast = document.getElementById("copyToast");
+            toast.innerHTML = message;
+            toast.className = "toast-notification show";
+            
+            // Sembunyikan toast setelah 3 detik
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+            }, 3000);
+        }
+
+        function copyText(elementId) {
+            var copyText = document.getElementById(elementId).innerText;
+            
+            navigator.clipboard.writeText(copyText).then(function() {
+                // Panggil fungsi toast kustom
+                showToast("Nomor Rekening berhasil disalin: " + copyText);
+            }, function(err) {
+                // Jika gagal, gunakan alert sebagai fallback
+                console.error('Tidak bisa menyalin teks: ', err);
+                alert('Gagal menyalin. Silakan salin manual: ' + copyText);
+            });
+        }
+    </script>
+</body>
+</html>
